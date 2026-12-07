@@ -43,3 +43,7 @@ Gmail tracks emails by their position in the page, so moving its rows would make
 - `content.css`: the visual grouping and the sender headers in Gmail
 - `background.js`: opens the side panel when you click the toolbar icon
 - `sidepanel.html`, `sidepanel.css`, `sidepanel.js`: the side panel UI
+
+## License
+
+[MIT](LICENSE)
