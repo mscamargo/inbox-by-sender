@@ -36,14 +36,6 @@ It works in Chrome and other Chromium-based browsers.
 
 Gmail tracks emails by their position in the page, so moving its rows would make clicks open the wrong email. Instead, the extension leaves every row where Gmail put it and reorders the rows only visually, with CSS `order`. Each sender header is drawn with CSS above the first email of its group.
 
-## Files
-
-- `manifest.json`: extension config and permissions
-- `content.js`: runs in Gmail, groups its email list, reads it for the side panel and opens emails
-- `content.css`: the visual grouping and the sender headers in Gmail
-- `background.js`: opens the side panel when you click the toolbar icon
-- `sidepanel.html`, `sidepanel.css`, `sidepanel.js`: the side panel UI
-
 ## License
 
 [MIT](LICENSE)
