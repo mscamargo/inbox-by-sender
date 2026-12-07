@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Inbox by Sender</title>
+    <link rel="stylesheet" href="sidepanel.css" />
+  </head>
+  <body>
+    <header>
+      <div class="top">
+        <h1>Inbox by Sender</h1>
+        <button id="refresh" type="button">Refresh</button>
+      </div>
+      <p id="status" class="muted"></p>
+      <div class="controls">
+        <input id="search" type="search" placeholder="Filter senders" autocomplete="off" />
+        <select id="sort" aria-label="Sort senders">
+          <option value="count">Most emails</option>
+          <option value="recent">Most recent</option>
+          <option value="name">Name (A–Z)</option>
+        </select>
+      </div>
+      <label class="toggle">
+        <input id="group-in-gmail" type="checkbox" checked />
+        Group in Gmail too (same sort)
+      </label>
+    </header>
+    <main id="list"></main>
+    <script type="module" src="sidepanel.js"></script>
+  </body>
+</html>

@@ -1,0 +1,68 @@
+/* Sender groups in Gmail's email list. The rows stay where Gmail put them in the page: a grouped
+   list becomes a flex column, and each row's CSS `order` places it in its group. Each group's
+   header is drawn with ::before and ::after above the group's first row. Colors are inherited
+   or translucent, to suit light and dark themes. */
+
+tbody[data-ibs-grouped] {
+  display: flex !important;
+  flex-direction: column;
+}
+
+/* Room for the header above a group's first row. */
+tr[data-ibs-first] {
+  margin-top: 32px !important;
+}
+
+/* The header: chevron, name and address. */
+tr[data-ibs-first]::before {
+  content: "▾  " attr(data-ibs-name) "   " attr(data-ibs-address);
+  position: absolute;
+  top: -32px;
+  left: 0;
+  right: 0;
+  height: 32px;
+  box-sizing: border-box;
+  padding: 0 64px 0 16px;
+  overflow: hidden;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 32px;
+  white-space: pre;
+  text-overflow: ellipsis;
+  color: inherit;
+  background: rgba(128, 128, 128, 0.14);
+  border-top: 1px solid rgba(128, 128, 128, 0.3);
+  cursor: pointer;
+  visibility: visible;
+}
+
+tr[data-ibs-first][data-ibs-closed]::before {
+  content: "▸  " attr(data-ibs-name) "   " attr(data-ibs-address);
+}
+
+/* The header: email count, on the right. */
+tr[data-ibs-first]::after {
+  content: attr(data-ibs-count);
+  position: absolute;
+  top: -32px;
+  right: 16px;
+  font-size: 0.875rem;
+  line-height: 32px;
+  opacity: 0.7;
+  pointer-events: none;
+  visibility: visible;
+}
+
+/* A collapsed group: hide its rows. The first row keeps a zero-height box, so its header stays. */
+tr[data-ibs-collapsed]:not([data-ibs-first]) {
+  display: none !important;
+}
+
+tr[data-ibs-collapsed][data-ibs-first] {
+  height: 0 !important;
+  min-height: 0 !important;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+  overflow: visible !important;
+  visibility: hidden;
+}
